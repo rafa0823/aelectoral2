@@ -99,3 +99,18 @@
 #'   \item{municipio_22}{Clave municipal (INEGI, 2022).}
 #' }
 "relacion_ine_inegi"
+
+#' Nombres oficiales de los municipios, con acentos
+#'
+#' Nombre de cada municipio según el Catálogo Único de Claves Geoestadísticas del INEGI, para la clave municipal del
+#' INE que usan las bases electorales (`municipio_<año>`) y `shp/mun_24`. Las bases traen los nombres en mayúsculas y
+#' sin acentos; este catálogo es el que debe ir en los entregables. Se arma con `data-raw/nombres_mun.R`.
+#'
+#' @format A tibble with 2477 rows and 3 variables:
+#' \describe{
+#'   \item{municipio}{Clave municipal del INE, "EE_MMM" (p. ej. "26_049", Hermosillo).}
+#'   \item{clave_inegi}{Clave geoestadística del INEGI, "EEMMM" (p. ej. "26030").}
+#'   \item{nombre_municipio}{Nombre oficial con acentos (p. ej. "San Luis Río Colorado").}
+#' }
+#' @source \url{https://gaia.inegi.org.mx/wscatgeo/v2/mgem/}
+"nombres_mun"

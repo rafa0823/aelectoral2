@@ -4,6 +4,8 @@ First production baseline for Morant Consultores.
 
 ## New features
 
+- **`nombres_mun`**: official municipality names with accents (INEGI catalog) for the INE
+  municipality key used by the electoral bases and `shp/mun_24`, built by `data-raw/nombres_mun.R`.
 - **Rentabilidad model** (`R/rentabilidad.R`): electoral profitability scoring and
   classification with `ejecutar_modelo_rentabilidad()`, `clasificar_rentabilidad()`,
   `params_rentabilidad_default()`, and parameter optimization helpers

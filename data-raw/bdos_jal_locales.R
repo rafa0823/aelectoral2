@@ -335,3 +335,29 @@ al_pm_24 <- read_csv(path_cand, locale = locale(encoding = "latin1")) |>
 count(al_pm_24, coaliciones)
 dir.create("inst/alianzas/jal", recursive = TRUE, showWarnings = FALSE)
 write_rds(al_pm_24, "inst/alianzas/jal/pm_24.rda")
+
+# Alianzas 2015 y 2018 ---------------------------------------------------------
+# Del SEE del INE: el _MUNCAND trae una columna por coalición con votos solo donde registró candidatura. El catálogo de
+# participantes las identifica como coaliciones (2015: PAN-PRD y PRI-PVEM; 2018: PAN-PRD-MC "Por Jalisco al Frente" y
+# PT-Morena-ES "Juntos Haremos Historia"). En 2021 no hubo coaliciones en Jalisco: no hay archivo.
+# Las siglas siguen a las bases: ES de 2018 es "pes" en pm_18 y gb_18.
+dir_jal <- "~/Google Drive/Unidades compartidas/Morant Consultores/Insumos/INE/computos/Locales/JALISCO"
+al_mun <- function(anio, cols) {
+  read_csv(glue::glue("{dir_jal}/JAL_PEL_{anio}/AYUNTAMIENTOS_csv/{anio}_SEE_AYUN_JAL_MUNCAND.csv"),
+           locale = locale(encoding = "latin1"), show_col_types = FALSE) |>
+    rename_with(~ sub("^﻿", "", .x)) |>
+    select(municipio = ID_MUNICIPIO, all_of(cols)) |>
+    pivot_longer(-municipio, names_to = "coaliciones", values_drop_na = TRUE) |>
+    transmute(eleccion = paste0("pm_", substr(anio, 3, 4)), estado = "14", municipio = sprintf("%03d", municipio),
+              coaliciones, candidatura_comun = FALSE, nombre_estado = "JALISCO")
+}
+al_pm_15 <- al_mun(2015, c(pan_prd = "PAN_PRD", pri_pvem = "PRI_PVEM"))
+al_pm_18 <- al_mun(2018, c(pan_prd_mc = "PAN_PRD_MC", pt_morena_pes = "PT_MORENA_ES"))
+# Gubernatura 2018: solo coalicionó Juntos Haremos Historia (2018_SEE_GOB_JAL_DISCAND.csv trae PT_MORENA_ES y a los
+# demás por separado). Contienda estatal: sin municipio.
+al_gb_18 <- tibble(eleccion = "gb_18", estado = "14", coaliciones = "pt_morena_pes", candidatura_comun = FALSE,
+                   nombre_estado = "JALISCO")
+count(al_pm_15, coaliciones); count(al_pm_18, coaliciones)
+write_rds(al_pm_15, "inst/alianzas/jal/pm_15.rda")
+write_rds(al_pm_18, "inst/alianzas/jal/pm_18.rda")
+write_rds(al_gb_18, "inst/alianzas/jal/gb_18.rda")

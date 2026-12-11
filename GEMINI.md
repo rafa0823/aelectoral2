@@ -22,7 +22,7 @@ The following rules must be followed to ensure compliance with ISO 27001 standar
     *   **Local-First:** Checks the installed package (`inst/`).
     *   **Cache-Second:** Checks the persistent local cache (`rappdirs::user_cache_dir("aelectoral2")`).
     *   **Remote-Third:** If missing, authenticates via `googledrive` and downloads from the company Shared Drive to the local cache.
-    *   **Configuration:** The Drive root folder can be configured via `options(aelectoral2.drive_root = "folder_name")`.
+    *   **Configuration:** The Drive root folder can be configured via `options(aelectoral2.drive_root_id = "<folder id>")` (by default, the id of `aelectoral_data`).
 
 ## Core Architecture
 

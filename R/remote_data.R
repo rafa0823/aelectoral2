@@ -1,7 +1,8 @@
 .onLoad <- function(libname, pkgname) {
   op <- options()
   op.aelectoral2 <- list(
-    aelectoral2.drive_root = "aelectoral_data",
+    # aelectoral_data folder in the Shared Drive, by id: a lookup by name can pick a copy or a same-named folder
+    aelectoral2.drive_root_id = "18XMeTFSdhJvjvo3qyzEtOb8lM0s7cNCl",
     aelectoral2.cache_dir = rappdirs::user_cache_dir("aelectoral2")
   )
   toset <- !(names(op.aelectoral2) %in% names(op))
@@ -55,20 +56,11 @@ fetch_remote_data <- function(filename, entidad, subfolder = "electoral", force 
     return(local_path)
   }
 
-  root_name <- getOption("aelectoral2.drive_root", "aelectoral_data")
-  message(glue::glue("Locating '{filename}' for '{entidad}' in Google Drive root '{root_name}'..."))
+  root_id <- getOption("aelectoral2.drive_root_id")
+  message(glue::glue("Locating '{filename}' for '{entidad}' in Google Drive root '{root_id}'..."))
 
-  # 1. Find the root data folder
-  current_parent <- googledrive::drive_find(
-    pattern = root_name,
-    type = "folder",
-    corpus = "allDrives",
-    n_max = 1
-  )
-  
-  if (nrow(current_parent) == 0) {
-    stop(glue::glue("Root folder '{root_name}' not found in Google Drive."))
-  }
+  # 1. Root data folder, by id
+  current_parent <- googledrive::drive_get(googledrive::as_id(root_id))
 
   # 2. Navigate nested subfolders (e.g., "shp/secc_21")
   path_parts <- unlist(strsplit(subfolder, "/"))

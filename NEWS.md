@@ -11,7 +11,9 @@ First production baseline for Morant Consultores.
   `params_a_vec()`, `extraer_anios_eleccion()`).
 - **Remote data strategy**: hybrid local-first / cache / remote (Google Drive)
   loading via `fetch_remote_data()` and a persistent cache, keeping the installed
-  package lightweight.
+  package lightweight. The Drive root is pinned by id
+  (`options(aelectoral2.drive_root_id)`, default: the `aelectoral_data` folder in the
+  Shared Drive) instead of being looked up by name.
 
 ## Infrastructure & quality
 

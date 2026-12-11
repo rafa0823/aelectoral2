@@ -46,7 +46,7 @@ resources are loaded through a **hybrid local-first / cache / remote** strategy:
    Shared Drive into the cache.
 
 The Drive root folder can be configured with
-`options(aelectoral2.drive_root = "folder_name")`. Remote access requires
+`options(aelectoral2.drive_root_id = "<folder id>")` (by default, the id of `aelectoral_data`). Remote access requires
 `googledrive::drive_auth()`.
 
 ## Quick start

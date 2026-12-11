@@ -36,7 +36,7 @@ Run from a shell: `Rscript -e 'devtools::test()'`.
 Heavy electoral/shapefile/census data is **not** committed. Loading is hybrid:
 local `inst/` → persistent cache (`rappdirs::user_cache_dir("aelectoral2")`) →
 Google Drive (via `googledrive`). Configure the Drive root with
-`options(aelectoral2.drive_root = "folder_name")`. Remote access needs
+`options(aelectoral2.drive_root_id = "<folder id>")` (by default, the id of `aelectoral_data`). Remote access needs
 `googledrive::drive_auth()`.
 
 ## Testing conventions
